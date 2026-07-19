@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I am Sorry Cutie 🥺❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Cute Handwriting and Romantic Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle, #2d0b13 0%, #170307 100%);
+      overflow-x: hidden;
+    }
+    .cute-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .romantic-font {
+      font-family: 'Playfair Display', serif;
+    }
+    .heart-float {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 4s linear forwards;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .squatting {
+      animation: squatAnim 0.6s ease-in-out;
+    }
+    @keyframes squatAnim {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.6) translateY(30px); }
+    }
+    .bounce-in {
+      animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+      70% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    /* Pulse for glowing borders */
+    .glow-border {
+      box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+      border: 1px solid rgba(244, 63, 94, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-3 md:p-6 relative select-none">
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type, duration) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+    function playCuteUp() {
+      playTone(523.25, 'sine', 0.1); 
+      setTimeout(() => playTone(659.25, 'sine', 0.15), 100); 
+    }
+    function playBoing() {
+      playTone(280, 'triangle', 0.15);
+      setTimeout(() => playTone(140, 'triangle', 0.2), 80);
+    }
+    function playSparkle() {
+      const notes = [523, 587, 659, 698, 784, 880, 987, 1046];
+      notes.forEach((freq, index) => {
+        setTimeout(() => playTone(freq, 'sine', 0.12), index * 50);
+      });
+    }
+  </script>
+
+  <!-- Background Floating Hearts Canvas Container -->
+  <div id="heart-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- Custom Alert Banner -->
+  <div id="custom-alert" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-rose-950/95 text-pink-200 border-2 border-rose-500/60 px-5 py-3 rounded-2xl shadow-2xl hidden items-center space-x-2 text-xs md:text-sm bounce-in glow-border">
+    <span>💖</span>
+    <span id="alert-text">Notification message!</span>
+  </div>
+
+  <!-- Header Section -->
+  <header class="w-full max-w-lg mx-auto text-center z-10 pt-4">
+    <h1 class="romantic-font text-3xl md:text-4xl text-rose-400 font-bold tracking-wide">
+      For My World, Doll ❤️
+    </h1>
+    <p class="text-[10px] md:text-xs text-rose-500 uppercase tracking-widest font-black mt-1">
+      Dedicated to the most precious girl in existence
+    </p>
+    <div class="mt-2 flex justify-center space-x-1 text-xl animate-bounce">
+      <span>💋</span><span>🧸</span><span>🌸</span><span>🥺</span><span>🩹</span>
+    </div>
+  </header>
+
+  <nav class="w-full max-w-md mx-auto z-10 mt-4 bg-rose-950/50 backdrop-blur-md p-1 rounded-2xl border border-rose-500/20 flex justify-between text-xs font-bold text-rose-300">
+    <button onclick="switchTab('feelings')" id="btn-feelings" class="flex-1 py-2.5 rounded-xl transition-all bg-rose-600 text-white shadow shadow-rose-950">
+      🏠 My Feelings
+    </button>
+    <button onclick="switchTab('realizations')" id="btn-realizations" class="flex-1 py-2.5 rounded-xl transition-all hover:bg-rose-900/30">
+      📓 Realizations
+    </button>
+    <button onclick="switchTab('verdict')" id="btn-verdict" class="flex-1 py-2.5 rounded-xl transition-all hover:bg-rose-900/30">
+      👑 The Verdict
+    </button>
+  </nav>
+
+  <!-- Main Content Areas -->
+  <main class="w-full max-w-lg mx-auto z-10 my-4 space-y-6 flex-grow">
+
+    <!-- TAB 1: MY FEELINGS -->
+    <section id="tab-feelings" class="space-y-6">
+      
+      <!-- General Apology Statement -->
+      <div class="bg-rose-950/60 backdrop-blur-md p-5 rounded-3xl border border-rose-500/30 text-center relative glow-border">
+        <h2 class="romantic-font text-lg md:text-xl text-rose-300 font-extrabold mb-2">
+          Sorry Cutie... 🥺🙏
+        </h2>
+        <p class="text-xs md:text-sm text-pink-100/90 leading-relaxed font-medium">
+          Main manta hu ki <strong class="text-rose-400 font-bold">kal raat aur aaj sham</strong> jo bhi mera mood swings hua, uski wajah se maine jo bhi chid-chidepan me bola... uske liye mai apne dono kaan pakad ke aapse dil se maafi maangta hu, sweetu. Please mujhe maaf kar do na? 😭❤️
+        </p>
+      </div>
+
+      <!-- SQUATS STATION (Punishment Area) -->
+      <div class="bg-rose-950/60 backdrop-blur-md p-5 rounded-3xl border border-rose-500/20 text-center">
+        <h3 class="cute-font text-base text-rose-300 font-bold mb-1">
+          🏋️‍♂️ Saza Station (Uthak-Baithak) 🏋️‍♂️
+        </h3>
+        <p class="text-[10px] text-pink-300 mb-3">
+          Saza do bacha! Tap the button to make me do squats for my stupid mood swings!
+        </p>
+
+        <!-- Squatting stick figure -->
+        <div class="relative h-28 flex items-center justify-center mb-2">
+          <div id="avatar-container" class="w-20 h-20 transition-transform duration-100">
+            <svg class="w-full h-full text-rose-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+              <circle cx="50" cy="20" r="10" fill="currentColor" />
+              <!-- Holding ears -->
+              <path d="M 30,20 L 40,20 L 40,30" />
+              <path d="M 70,20 L 60,20 L 60,30" />
+              <!-- Spine -->
+              <path d="M 50,30 L 50,60" />
+              <!-- Legs -->
+              <path d="M 50,60 L 35,80 L 30,95" />
+              <path d="M 50,60 L 65,80 L 70,95" />
+            </svg>
+          </div>
+          <div class="absolute top-2 right-2 bg-rose-600 text-white text-[9px] px-2 py-0.5 rounded-full font-black animate-pulse">
+            SORRY CUTIE
+          </div>
+        </div>
+
+        <button onclick="doSquat()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-2.5 rounded-2xl shadow-md transition-all active:scale-95 text-xs">
+          Tap to Give 1 Squat Saza! 🥵
+        </button>
+        <p class="text-xs font-bold text-rose-300 mt-2">
+          Squats Completed: <span id="squat-counter" class="text-sm font-black text-rose-400">0</span>/20
+        </p>
+        <p id="punishment-msg" class="text-[10px] text-pink-400 italic font-bold h-4">
+          Princess, tap above to punish me! 🥺
+        </p>
+      </div>
+
+      <!-- ANTI-ROBOT TREATY (First Page Widget) -->
+      <div class="bg-rose-950/60 backdrop-blur-md p-5 rounded-3xl border border-rose-500/20 text-center space-y-3">
+        <h3 class="cute-font text-base text-rose-300 font-extrabold">✍️ Anti-Robot Pact for Doll</h3>
+        <p class="text-[10px] text-pink-300/80 leading-relaxed px-2">
+          By toggling this, you promise that you will <strong>never</strong> bottle up your sweet emotions or try to act like a robot just to prevent arguments. I love your raw emotions and fighting with you, baby gurl!
+        </p>
+
+        <div class="p-3 bg-rose-950/80 rounded-2xl flex items-center justify-between border border-rose-500/10">
+          <div class="text-left">
+            <span class="text-[9px] uppercase font-black text-rose-500">Status:</span>
+            <p id="treaty-status" class="font-extrabold text-xs text-rose-300">
+              ❤️ Doll is fully allowed to be human & angry!
+            </p>
+          </div>
+          <!-- Toggle Button -->
+          <button id="treaty-toggle" onclick="toggleTreaty()" class="w-12 h-7 bg-rose-600 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300">
+            <div id="treaty-knob" class="bg-white w-5 h-5 rounded-full shadow-md transform duration-300 translate-x-5"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- MYSTERY LOVE COUPONS -->
+      <div class="bg-rose-950/60 backdrop-blur-md p-5 rounded-3xl border border-rose-500/20 text-center space-y-3">
+        <span class="text-3xl">🎁</span>
+        <h3 class="cute-font text-base text-rose-300 font-bold">Unwrap Mystery Coupons</h3>
+        <p class="text-[10px] text-pink-400">
+          Tap on the box to unwrap special sweet relationship passes!
+        </p>
+        
+        <div id="coupon-wrapper" onclick="revealCoupon()" class="mx-auto cursor-pointer relative w-40 h-24 bg-rose-800 rounded-2xl border-2 border-rose-400 flex items-center justify-center transition-transform hover:scale-105 duration-300 shadow-xl shadow-rose-950/50">
+          <span id="gift-icon" class="text-3xl animate-bounce">🎁</span>
+          <div id="coupon-text" class="absolute inset-0 bg-rose-900 border border-rose-400 p-2 rounded-xl hidden flex-col items-center justify-center text-center">
+            <span id="coupon-emoji" class="text-2xl">🎟️</span>
+            <span id="coupon-title" class="font-black text-xs text-pink-200 mt-1">Coupon Title</span>
+            <span id="coupon-desc" class="text-[8px] text-rose-300 font-semibold">Coupon description</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: MY REALIZATIONS -->
+    <section id="tab-realizations" class="space-y-6 hidden">
+      <div class="bg-rose-950/80 backdrop-blur-md p-5 md:p-6 rounded-3xl shadow-xl border-2 border-rose-500/30 space-y-6 relative glow-border">
+        
+        <div class="text-center space-y-1">
+          <span class="text-4xl">📓</span>
+          <h2 class="romantic-font text-xl text-rose-300 font-extrabold">Doll's Scrapbook of Realizations</h2>
+          <p class="text-[10px] text-pink-400">
+            Tap on each entry to hear a romantic spark of my real apology!
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          
+          <!-- Entry 1 -->
+          <div class="cursor-pointer bg-rose-900/40 hover:bg-rose-900/70 border border-rose-500/30 p-4 rounded-2xl transition-all duration-300 shadow-sm" onclick="triggerCardSparks(this)">
+            <div class="flex items-start space-x-3">
+              <span class="text-2xl mt-1">🥟</span>
+              <div>
+                <h4 class="font-extrabold text-sm text-rose-300">The Dedicated Birthday Walk</h4>
+                <p class="text-xs text-pink-200 mt-1 leading-relaxed font-medium">
+                  Mujhe achhe se pata hai ki aapne paidal chal kar ek ek paisa bachaya taaki humare birthday treat ke liye paise save kar sako, aur ussi se aapne mujhe momo khilaye. I appreciate your pure efforts, sweetu! 🥺❤️
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entry 2 -->
+          <div class="cursor-pointer bg-rose-900/40 hover:bg-rose-900/70 border border-rose-500/30 p-4 rounded-2xl transition-all duration-300 shadow-sm" onclick="triggerCardSparks(this)">
+            <div class="flex items-start space-x-3">
+              <span class="text-2xl mt-1">💝</span>
+              <div>
+                <h4 class="font-extrabold text-sm text-rose-300">The Ultimate Sweet Compromise</h4>
+                <p class="text-xs text-pink-200 mt-1 leading-relaxed font-medium">
+                  Aapne apne liye earphones tak nahi liye aur uske paise bacha kar mere liye pyara sa gift kharida. Ye jaan kar mera dil kitna pighal gaya... Mujhse bada ungrateful koi nahi ho sakta jo maine kal chid-chida behavior kiya.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entry 3 -->
+          <div class="cursor-pointer bg-rose-900/40 hover:bg-rose-900/70 border border-rose-500/30 p-4 rounded-2xl transition-all duration-300 shadow-sm" onclick="triggerCardSparks(this)">
+            <div class="flex items-start space-x-3">
+              <span class="text-2xl mt-1">🏫</span>
+              <div>
+                <h4 class="font-extrabold text-sm text-rose-300">Prioritizing Us Over Home Schedule</h4>
+                <p class="text-xs text-pink-200 mt-1 leading-relaxed font-medium">
+                  Ghar par itna busy hone ke baad bhi, aap sirf mere sath thoda sa time spend karne ke liye college tak milne aati thi... I love you and value your time so damn much, princess! ✨
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: THE VERDICT -->
+    <section id="tab-verdict" class="space-y-6 hidden">
+      <div class="bg-rose-950/80 backdrop-blur-md p-6 rounded-3xl shadow-xl border-2 border-rose-500/30 text-center space-y-4 relative glow-border">
+        <span class="text-4xl animate-bounce">🥺</span>
+        <h2 class="romantic-font text-xl text-rose-300 font-extrabold">Will You Forgive Me, My World?</h2>
+        <p class="text-xs text-pink-200 leading-relaxed font-medium px-2">
+          Maine aapke walking struggles par hamesha dhyan diya hai bacha, par jo maine kal raat aur aaj sham stupid mood swings kiye aur tabiyat kharab hone par achhe se care nahi dikhayi, uske liye I am truly very sorry. Kya aap apne is gadhe ko maaf karogi?
+        </p>
+
+        <!-- Interactive Buttons Container -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[140px] relative mt-4" id="decision-box">
+          
+          <!-- YES Button -->
+          <button onclick="forgiveSuccess()" id="btn-yes" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg py-3.5 px-12 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 z-10 w-full sm:w-auto">
+            YES! MAAF KIYA 😍
+          </button>
+
+          <!-- Dodging NO Button -->
+          <button onmouseover="dodgeNo()" onclick="dodgeNo()" ontouchstart="dodgeNo(event)" id="btn-no" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-8 rounded-2xl transition-all duration-200 absolute sm:static z-20 w-full sm:w-auto">
+            NO! 😡
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUCCESS SCREEN (Hidden until YES is clicked) -->
+  <div id="success-screen" class="hidden fixed inset-0 z-50 bg-rose-950/95 flex flex-col items-center justify-center p-6 text-center text-white bounce-in">
+    <div class="max-w-md space-y-6">
+      <div class="text-7xl animate-bounce">💖🎉🥳</div>
+      <h1 class="cute-font text-3xl font-black text-rose-300">YAAAYYYYYY! 🎉</h1>
+      <p class="text-sm md:text-base text-pink-100 font-semibold leading-relaxed">
+        My world ne mujhe maaf kar diya! I love you so much, sweetu! Ab se tera idiot hamesha bacha ki tarah dhyan rakhega, no matter what! 🥺❤️
+      </p>
+      
+      <!-- Virtual Hug Certificate -->
+      <div class="bg-rose-900/50 text-pink-100 p-5 rounded-2xl shadow-xl space-y-2 border-2 border-dashed border-rose-500/50 text-left">
+        <p class="text-[9px] font-black tracking-widest uppercase text-rose-400">Official Relationship Certificate</p>
+        <p class="font-extrabold text-base">🎟️ Lifetime 'No More Mood Swings' Pact</p>
+        <p class="text-[10px] text-pink-300 leading-relaxed">
+          Valid forever. Doll is authorized to eat infinite momos and get infinite forehead kisses on demand.
+        </p>
+      </div>
+
+      <button onclick="closeSuccess()" class="bg-white text-rose-900 hover:bg-rose-100 font-extrabold py-3 px-10 rounded-2xl shadow-lg transition-all active:scale-95 text-xs">
+        Give Your Stupid Idiot a Hug 🤗
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="w-full text-center py-4 z-10 text-[10px] text-rose-500 font-bold tracking-widest uppercase">
+    Designed with unconditional love and regret for my cute Doll
+  </footer>
+
+  <!-- Web App Scripts & Interactive Logic -->
+  <script>
+    // Global States
+    let squatCount = 0;
+    let emotionsAllowed = true;
+    const dodgePhrases = [
+      "Access Denied! 😜",
+      "Galat button hai baby gurl! 🥺",
+      "Press YES to continue! 🙅‍♀️",
+      "Wapas try karo! 😂",
+      "Wrong side, sweetu! ✨",
+      "Doll, please click YES! 😭",
+      "I deserve more love! ❤️",
+      "No clicking today! 😜"
+    ];
+
+    const coupons = [
+      { emoji: "🥟", title: "Infinite Momo Feast Pass", desc: "Next momo date is fully on me! 🤤" },
+      { emoji: "🤗", title: "Tighter Virtual Huggy", desc: "Redeemable for infinite long tight warm hugs!" },
+      { emoji: "🍿", title: "Your Choice Movie Date", desc: "No arguments, we watch whatever you like!" },
+      { emoji: "🤫", title: "Silent Listening Session", desc: "I listen quietly to all your rants & say sorry!" }
+    ];
+
+    // On window load
+    window.onload = function() {
+      // Start ambient cute heart spawning
+      setInterval(spawnHeart, 800);
+      playSparkle();
+    };
+
+    function spawnHeart() {
+      const container = document.getElementById('heart-container');
+      const heart = document.createElement('div');
+      heart.className = 'heart-float text-rose-500/20';
+      
+      const sizes = ['text-sm', 'text-base', 'text-lg', 'text-xl', 'text-2xl'];
+      const hearts = ['❤️', '💖', '💝', '💕', '🥟', '🌸'];
+      
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // Trigger explicit heart burst
+    function spawnHeartBurst(x, y, count = 10) {
+      const container = document.getElementById('heart-container');
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'absolute text-rose-400 z-50 pointer-events-none transition-all duration-1000 ease-out';
+        heart.innerHTML = '❤️';
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.transform = 'translate(-50%, -50%) scale(1)';
+        
+        container.appendChild(heart);
+
+        const angle = (Math.random() * Math.PI * 2);
+        const velocity = Math.random() * 120 + 50;
+        const targetX = Math.cos(angle) * velocity;
+        const targetY = Math.sin(angle) * velocity;
+
+        setTimeout(() => {
+          heart.style.transform = `translate(calc(-50% + ${targetX}px), calc(-50% + ${targetY}px)) scale(0)`;
+          heart.style.opacity = '0';
+        }, 50);
+
+        setTimeout(() => heart.remove(), 1050);
+      }
+    }
+
+    // Custom Toast Notification
+    function showAlert(msg) {
+      const alertBox = document.getElementById('custom-alert');
+      const alertText = document.getElementById('alert-text');
+      alertText.innerText = msg;
+      alertBox.classList.remove('hidden');
+      alertBox.classList.add('flex');
+      
+      setTimeout(() => {
+        alertBox.classList.add('hidden');
+        alertBox.classList.remove('flex');
+      }, 3500);
+    }
+
+    // Switch Tabs Logic
+    function switchTab(tabName) {
+      playCuteUp();
+      
+      // Hide all tabs
+      document.getElementById('tab-feelings').classList.add('hidden');
+      document.getElementById('tab-realizations').classList.add('hidden');
+      document.getElementById('tab-verdict').classList.add('hidden');
+
+      // Reset nav button styling
+      document.getElementById('btn-feelings').className = "flex-1 py-2.5 rounded-xl transition-all hover:bg-rose-900/30";
+      document.getElementById('btn-realizations').className = "flex-1 py-2.5 rounded-xl transition-all hover:bg-rose-900/30";
+      document.getElementById('btn-verdict').className = "flex-1 py-2.5 rounded-xl transition-all hover:bg-rose-900/30";
+
+      // Show requested tab & highlight button
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.getElementById(`btn-${tabName}`).className = "flex-1 py-2.5 rounded-xl transition-all bg-rose-600 text-white shadow shadow-rose-950";
+    }
+
+    function doSquat() {
+      const avatar = document.getElementById('avatar-container');
+      const counterSpan = document.getElementById('squat-counter');
+      const msg = document.getElementById('punishment-msg');
+      
+      avatar.classList.add('squatting');
+      playBoing();
+      
+      squatCount++;
+      counterSpan.innerText = squatCount;
+      
+      const rect = avatar.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + window.scrollY + rect.height / 2, 6);
+
+      setTimeout(() => avatar.classList.remove('squatting'), 600);
+
+      if (squatCount === 1) {
+        msg.innerText = "Ah! 1 squat done. Aur saza do baby gurl! 🥺";
+      } else if (squatCount === 5) {
+        msg.innerText = "5 squats! Leg training complete for last night! 🥵";
+      } else if (squatCount === 12) {
+        msg.innerText = "12 squats! Thoda dukh raha h but you worth everything! 😭";
+      } else if (squatCount === 18) {
+        msg.innerText = "Almost done! Please forgive your sweetu after 20! ❤️";
+      } else if (squatCount >= 20) {
+        msg.innerText = "20 Squats Completed! Tap YES on the verdict tab now! 🎉";
+        showAlert("Target of 20 squats achieved! Go to 'The Verdict' now!");
+      }
+    }
+
+    // Anti-Robot Treaty Toggle Logic
+    function toggleTreaty() {
+      const knob = document.getElementById('treaty-knob');
+      const bg = document.getElementById('treaty-toggle');
+      const statusText = document.getElementById('treaty-status');
+      
+      emotionsAllowed = !emotionsAllowed;
+      playCuteUp();
+
+      if (emotionsAllowed) {
+        knob.classList.add('translate-x-5');
+        bg.classList.replace('bg-gray-500', 'bg-rose-600');
+        statusText.innerText = "❤️ Doll is fully allowed to be human & angry!";
+        showAlert("Yes! I love your natural emotions & anger!");
+      } else {
+        knob.classList.remove('translate-x-5');
+        bg.classList.replace('bg-rose-600', 'bg-gray-500');
+        statusText.innerText = "🤖 Warning: Artificial Robot Doll Active";
+        showAlert("Nooo! Please don't hide your beautiful feelings! 😭");
+      }
+    }
+
+    // Mystery Love Coupon Reveal Logic
+    function revealCoupon() {
+      playSparkle();
+      const wrap = document.getElementById('coupon-wrapper');
+      const textDiv = document.getElementById('coupon-text');
+      const emojiSpan = document.getElementById('coupon-emoji');
+      const titleSpan = document.getElementById('coupon-title');
+      const descSpan = document.getElementById('coupon-desc');
+
+      const randomCoupon = coupons[Math.floor(Math.random() * coupons.length)];
+      
+      emojiSpan.innerText = randomCoupon.emoji;
+      titleSpan.innerText = randomCoupon.title;
+      descSpan.innerText = randomCoupon.desc;
+
+      textDiv.classList.remove('hidden');
+      textDiv.classList.add('flex');
+      
+      const rect = wrap.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + window.scrollY + rect.height / 2, 10);
+      showAlert(`Coupon Activated: ${randomCoupon.title}! 🎟️`);
+    }
+
+    // Trigger Realization Card Sparks
+    function triggerCardSparks(element) {
+      playSparkle();
+      const rect = element.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + window.scrollY + rect.height / 2, 8);
+    }
+
+    function dodgeNo(e) {
+      if (e) e.preventDefault();
+      playBoing();
+      
+      const noBtn = document.getElementById('btn-no');
+      const decisionBox = document.getElementById('decision-box');
+      
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+      noBtn.style.zIndex = '100';
+
+      const randomPhrase = dodgePhrases[Math.floor(Math.random() * dodgePhrases.length)];
+      noBtn.innerText = randomPhrase;
+      
+      showAlert("Oopsy! Try clicking YES instead! 😉✨");
+    }
+
+    // Yes/Success Screen Trigger
+    function forgiveSuccess() {
+      playSparkle();
+      const successScreen = document.getElementById('success-screen');
+      successScreen.classList.remove('hidden');
+      
+      let count = 0;
+      const interval = setInterval(() => {
+        if (count > 6) {
+          clearInterval(interval);
+          return;
+        }
+        spawnHeartBurst(Math.random() * window.innerWidth, Math.random() * window.innerHeight, 15);
+        count++;
+      }, 350);
+    }
+
+    function closeSuccess() {
+      playCuteUp();
+      const successScreen = document.getElementById('success-screen');
+      successScreen.classList.add('hidden');
+      showAlert("Lifetime Hug Pact Activated! 🤗❤️");
+    }
+  </script>
+</body>
+</html>
